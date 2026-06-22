@@ -1,0 +1,13 @@
+[project]
+name = "kou-suan-generator"
+version = "1.0.0"
+description = "口算练习题 PDF 生成器"
+authors = [{name = "SensenNova"}]
+requires-python = ">=3.9"
+dependencies = ["reportlab>=4.0.0"]
+
+[project.scripts]
+kou-suan = "src.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]

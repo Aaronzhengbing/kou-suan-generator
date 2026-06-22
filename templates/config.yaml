@@ -1,0 +1,52 @@
+# 口算练习生成器 - 预设配置文件
+# 用法: python src/cli.py --config templates/config.yaml
+
+# 默认配置：50道一位数乘法 + 50道两位数÷一位数
+default:
+  types:
+    - type: multiply
+      count: 50
+      a_range: [1, 9]
+      b_range: [1, 9]
+    - type: divide
+      count: 50
+      a_range: [10, 99]
+      b_range: [2, 9]
+      with_remainder: true
+      remainder_ratio: 0.8  # 80% 带余数，20% 整除
+
+  pages: 100
+  output: output/exercises.pdf
+  show_answer: false
+
+# 预设方案
+presets:
+  # 乘法+除法专练（当前默认）
+  mul_div:
+    types:
+      - {type: multiply, count: 50, a_range: [1, 9], b_range: [1, 9]}
+      - {type: divide, count: 50, a_range: [10, 99], b_range: [2, 9], with_remainder: true, remainder_ratio: 0.8}
+
+  # 全乘法练习
+  all_mul:
+    types:
+      - {type: multiply, count: 100, a_range: [1, 9], b_range: [1, 9]}
+
+  # 全除法练习
+  all_div:
+    types:
+      - {type: divide, count: 100, a_range: [10, 99], b_range: [2, 9], with_remainder: true, remainder_ratio: 0.8}
+
+  # 加法+减法（两位数）
+  add_sub:
+    types:
+      - {type: add, count: 50, a_range: [10, 99], b_range: [10, 99]}
+      - {type: sub, count: 50, a_range: [20, 99], b_range: [10, 99]}
+
+  # 混合四则运算
+  all_four:
+    types:
+      - {type: add, count: 25, a_range: [10, 89], b_range: [10, 99]}
+      - {type: sub, count: 25, a_range: [20, 99], b_range: [10, 99]}
+      - {type: multiply, count: 25, a_range: [1, 9], b_range: [1, 9]}
+      - {type: divide, count: 25, a_range: [10, 99], b_range: [2, 9], with_remainder: true}
